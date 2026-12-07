@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_08_29_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_000000) do
   create_table "posts", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "path"
@@ -53,6 +53,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_29_000000) do
     t.string "email", null: false
     t.string "token", null: false
     t.datetime "updated_at", null: false
+    t.datetime "confirmation_sent_at"
+    t.index ["confirmation_sent_at"], name: "index_subscribers_on_confirmation_sent_at"
     t.index ["email"], name: "index_subscribers_on_email", unique: true
     t.index ["token"], name: "index_subscribers_on_token", unique: true
   end

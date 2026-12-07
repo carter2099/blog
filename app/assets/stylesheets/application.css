@@ -238,3 +238,12 @@ footer form {
 .admin-table th {
     font-weight: bold;
 }
+
+/* Subscribe-form honeypot: off-screen for humans, still in the DOM for bots. */
+.subscribe-hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}

@@ -1,0 +1,37 @@
+confirmed:
+  email: reader@example.com
+  token: confirmed-token
+  confirmed_at: <%= 30.days.ago.to_fs(:db) %>
+  confirmation_sent_at: <%= 30.days.ago.to_fs(:db) %>
+  created_at: <%= 30.days.ago.to_fs(:db) %>
+
+pending:
+  email: pending@example.com
+  token: pending-token
+  confirmation_sent_at: <%= 3.hours.ago.to_fs(:db) %>
+  created_at: <%= 3.hours.ago.to_fs(:db) %>
+
+lapsed:
+  email: lapsed@example.com
+  token: lapsed-token
+  confirmation_sent_at: <%= 30.hours.ago.to_fs(:db) %>
+  created_at: <%= 30.hours.ago.to_fs(:db) %>
+
+stale:
+  email: stale@example.com
+  token: stale-token
+  confirmation_sent_at: <%= 3.days.ago.to_fs(:db) %>
+  created_at: <%= 3.days.ago.to_fs(:db) %>
+
+stale_but_resent:
+  email: resent@example.com
+  token: resent-token
+  confirmation_sent_at: <%= 2.hours.ago.to_fs(:db) %>
+  created_at: <%= 3.days.ago.to_fs(:db) %>
+
+old_confirmed:
+  email: loyal@example.com
+  token: loyal-token
+  confirmed_at: <%= 300.days.ago.to_fs(:db) %>
+  confirmation_sent_at: <%= 300.days.ago.to_fs(:db) %>
+  created_at: <%= 300.days.ago.to_fs(:db) %>

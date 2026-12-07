@@ -40,8 +40,11 @@ Rails.application.routes.draw do
 
   get "/subscribe", to: "subscribers#new", as: :new_subscriber
   post "/subscribe", to: "subscribers#create"
+  get "/subscribe/proof", to: "subscribers#proof", as: :subscriber_proof
   get "/subscribe/confirm/:token", to: "subscribers#confirm", as: :confirm_subscriber
+  post "/subscribe/confirm/:token", to: "subscribers#complete_confirmation"
   get "/unsubscribe/:token", to: "subscribers#unsubscribe", as: :unsubscribe_subscriber
+  post "/unsubscribe/:token", to: "subscribers#one_click_unsubscribe"
 
   get "rss", to: "posts#rss", defaults: { format: :rss }
 end

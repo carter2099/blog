@@ -1,2 +1,7 @@
-<h2>You're subscribed!</h2>
-<p>You'll receive an email whenever a new post or review is published.</p>
+<h2>Confirm your subscription</h2>
+<% if @subscriber.confirmed? %>
+  <p>This address is already subscribed.</p>
+<% else %>
+  <p>Subscribe <strong><%= @subscriber.email %></strong> to new posts and reviews on blog.carter2099.com?</p>
+  <%= button_to "Confirm my subscription", confirm_subscriber_path(token: @subscriber.token) %>
+<% end %>

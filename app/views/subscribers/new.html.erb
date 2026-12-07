@@ -2,8 +2,15 @@
 <%= tag.div(flash[:notice], style: "color:green") if flash[:notice] %>
 
 <div class="login">
-  <%= form_with url: new_subscriber_path, method: :post do |form| %>
-    <%= form.email_field :email, class: "login-input", required: true, autofocus: true, placeholder: "Enter your email address" %>
+  <%= form_with url: new_subscriber_path, method: :post,
+        data: { controller: "subscribe-proof", subscribe_proof_url_value: subscriber_proof_path, action: "submit->subscribe-proof#submit" } do |form| %>
+    <%= form.hidden_field :proof, value: "", data: { subscribe_proof_target: "proof" } %>
+    <div class="subscribe-hp" aria-hidden="true">
+      <%= form.label :website, "Leave this field empty" %>
+      <%= form.text_field :website, autocomplete: "off", tabindex: -1 %>
+    </div>
+    <%= form.email_field :email, value: params[:email], class: "login-input", required: true, autofocus: true, placeholder: "Enter your email address" %>
     <%= form.submit "Subscribe" %>
   <% end %>
+  <noscript><p>Subscribing needs JavaScript (it keeps signup bots out). Please enable it and reload this page.</p></noscript>
 </div>
