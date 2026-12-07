@@ -23,6 +23,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Upgrade Ruby to 3.4.11 (bookworm base) for the zlib 3.2.3 (CVE-2026-27820) and resolv 0.7.2 (CVE-2025-24294, CVE-2026-80212) default gem fixes, and align `.ruby-version` with the image
 - Upgrade Ruby to 3.4.13 for Ruby2Shell (CVE-2026-132825, a pre-auth heap overflow in string case conversion) and the six regexp/string flaws fixed with it
 
+## [0.1.42] - 2026-12-07
+
+### Security
+
+- Stop subscription bombing: the subscribe form needs a signed proof token that its JavaScript fetches (rejected when missing, forged, used under 2 s after issue, or older than 2 h), plus a honeypot field
+- Send each unconfirmed address at most one confirmation email per 24 hours, cap confirmation emails at 10 per hour and 30 per day, and rate-limit signups to 5 per hour per IPv4 address or IPv6 /64
+- Give the same notice for new, pending, and already-subscribed addresses so the form can't enumerate subscribers
+- Confirm subscriptions with a button (POST) on the confirmation page so mail scanners that prefetch links can't confirm addresses
+- Purge unconfirmed signups older than 48 hours hourly
+
+### Added
+
+- One-click `List-Unsubscribe` / `List-Unsubscribe-Post` headers (RFC 8058) on new post and review emails
+- Mail links use https
+
 ## [0.1.41] - 2026-12-04
 
 ### Changed
