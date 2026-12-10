@@ -21,7 +21,7 @@ ENV RAILS_ENV="production" \
 
 # Rebuild Thruster at the Gemfile.lock version with a patched Go toolchain;
 # the gem's prebuilt binary lags Go security releases.
-FROM docker.io/library/golang:1.27.4-alpine@sha256:0a5f7fe796599ff487605987432e7619ae45beeb2fba4c2ce0b907879932aebf AS thrust
+FROM docker.io/library/golang:1.27.5-alpine@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d AS thrust
 COPY Gemfile.lock ./
 RUN version="$(sed -n 's/^    thruster (\([0-9.]*\))$/\1/p' Gemfile.lock)" && \
     test -n "$version" && \
