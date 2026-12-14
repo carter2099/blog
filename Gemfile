@@ -73,4 +73,4 @@ gem "rubocop-erb", "~> 0.8"
 
 gem "redcarpet", "~> 3.6"
 
-gem "rss", "~> 0.3.1"
+gem "rss", "~> 0.3.4"
