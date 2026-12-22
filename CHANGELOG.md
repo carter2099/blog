@@ -23,6 +23,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Upgrade Ruby to 3.4.11 (bookworm base) for the zlib 3.2.3 (CVE-2026-27820) and resolv 0.7.2 (CVE-2025-24294, CVE-2026-80212) default gem fixes, and align `.ruby-version` with the image
 - Upgrade Ruby to 3.4.13 for Ruby2Shell (CVE-2026-132825, a pre-auth heap overflow in string case conversion) and the six regexp/string flaws fixed with it
 
+## [0.1.48] - 2026-12-22
+
+### Changed
+
+- Bump kamal from 2.12.0 to 2.13.0
+
+### Security
+
+- Bump rubyzip from 3.7.0 to 3.9.0 (GHSA-52ff-mjh2-chm5, GHSA-8r6w-687c-6m4x, GHSA-fmhr-2h97-2qjq)
+
 ## [0.1.47] - 2026-12-21
 
 ### Changed
