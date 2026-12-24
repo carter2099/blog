@@ -6,6 +6,10 @@ gem "rails", "~> 8.1.1"
 # options positionally, which json 3 rejects, so every request carrying a
 # session cookie returns 500 (test/integration/session_cookie_test.rb).
 gem "json", "~> 3.0", ">= 3.0.2"
+# rdoc 8 no longer depends on psych, so without this the app would load Ruby's
+# default psych (5.2.x), which is affected by GHSA-cc8r-2g8f-7gh9,
+# GHSA-g66p-mmhj-j648 and GHSA-jq8v-72r3-49jr.
+gem "psych", ">= 5.5.4"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
 # Use sqlite3 as the database for Active Record
