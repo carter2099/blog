@@ -5,7 +5,7 @@ gem "rails", "~> 8.1.1"
 # json 3 needs ActiveSupport 8.1.4 or newer: older versions pass JSON.parse
 # options positionally, which json 3 rejects, so every request carrying a
 # session cookie returns 500 (test/integration/session_cookie_test.rb).
-gem "json", "~> 3.0", ">= 3.0.2"
+gem "json", "~> 3.3"
 # rdoc 8 no longer depends on psych, so without this the app would load Ruby's
 # default psych (5.2.x), which is affected by GHSA-cc8r-2g8f-7gh9,
 # GHSA-g66p-mmhj-j648 and GHSA-jq8v-72r3-49jr.
