@@ -73,7 +73,7 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "rubocop-erb", "~> 0.8"
+gem "rubocop-erb", "~> 0.11"
 
 gem "redcarpet", "~> 3.6"
 
